@@ -36,5 +36,6 @@
   closeBtn.addEventListener('click', function () { close(true); });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { close(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) close(true); });
-  window.matchMedia('(min-width: 1241px)').addEventListener('change', function (m) { if (m.matches) close(false); });
+  window.matchMedia('(min-width: 1100px)').addEventListener('change', function (m) { if (m.matches) close(false); });
+  document.querySelectorAll('a[data-soon]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
 })();

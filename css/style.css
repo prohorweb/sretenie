@@ -274,7 +274,7 @@ footer .band{width:312px;max-width:100%;margin:26px auto 0}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(217,189,130,.16);padding-top:26px;font-size:14px;color:#A39480}
 
 /* ===== responsive ===== */
-@media (max-width:1240px){
+@media (max-width:1099px){
   nav.main .l,nav.main .r{display:none}
   nav.main{grid-template-columns:1fr auto 1fr;padding:10px 0 18px}
   .burger{display:inline-flex;align-items:center;gap:10px;justify-self:start;background:none;border:1px solid rgba(217,189,130,.45);border-radius:4px;color:var(--gold-3);font:400 15px var(--cap);letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;cursor:pointer;min-height:44px}
@@ -282,7 +282,7 @@ footer .band{width:312px;max-width:100%;margin:26px auto 0}
   nav.main .gv{justify-self:end}
   .head .top .tb,.head .top .hm{display:none}
 }
-@media (min-width:1241px){nav.main .gv{display:none}}
+@media (min-width:1100px){nav.main .gv{display:none}}
 @media (max-width:1050px){
   .hg{grid-template-columns:1fr;gap:56px}.hp{position:static;max-width:460px;margin:0 auto}
   .ev{grid-template-columns:110px 1fr;gap:20px}.ev b{font-size:32px}
@@ -389,7 +389,7 @@ html.big .menu .lv1>li>a,html.big .menu summary{font-size:28px}
 html.big .menu .sub a{font-size:20px}
 
 /* мобильная строка шапки: «Меню» — эмблема — «Пожертвовать»: одна высота, один радиус, один шрифт */
-@media (max-width:1240px){
+@media (max-width:1099px){
   nav.main{grid-template-columns:1fr auto 1fr;gap:16px;padding:12px 0 20px}
   .burger,nav.main .gv{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid rgba(217,189,130,.55);font:400 14px/1 var(--cap);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
   .burger{justify-self:start;background:transparent;color:var(--gold-3)}
@@ -424,34 +424,119 @@ html.big .menu .sub a{font-size:20px}
 .vid .ph{position:absolute;inset:0}
 .serm .note{margin-top:36px}
 
-/* издательство */
-.pubs{padding:110px 0}
-.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:56px}
-.book .cover{aspect-ratio:3/4;max-width:240px;margin:0 auto;background:linear-gradient(160deg,var(--wine),#4A1219);color:var(--gold-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;box-shadow:0 14px 30px rgba(35,27,24,.18);border:1px solid rgba(217,189,130,.35);outline:1px solid rgba(217,189,130,.25);outline-offset:-10px}
-.book .cover svg{width:40px;height:48px}
-.book .cover span{font:400 17px/1.3 var(--cap);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-3)}
-.book>b{display:block;text-align:center;font:400 20px/1.3 var(--cap);font-weight:400;margin-top:20px}
-.book>span{display:block;text-align:center;font-size:15px;color:var(--ink-2)}
-
+/* издательство: вёрстка витрины — в css/pubs.css */
 @media (max-width:1050px){
   .ng{grid-template-columns:1fr 1fr}
   .sg2{grid-template-columns:1fr;gap:36px}.sg2.rev .feat{order:0}
-  .pg{grid-template-columns:repeat(3,1fr);gap:20px}
 }
 @media (max-width:560px){
-  .notes,.pubs{padding:72px 0}
+  .notes{padding:72px 0}
   .ng{grid-template-columns:1fr}
   .ng li{padding:16px 0 18px}
-  .pg{grid-template-columns:1fr;gap:36px}
-  .book .cover{max-width:200px}
 }
 
-/* v7.2: на ≤1240 эмблема переезжает из строки меню в блок названия */
+/* v7.2: на ≤1099 эмблема переезжает из строки меню в блок названия */
 .brand-emb{display:none}
-@media (max-width:1240px){
+@media (max-width:1099px){
   nav.main{display:flex;justify-content:space-between;align-items:center}
   nav.main .home{display:none}
   .brand{padding-top:22px}
   .brand-emb{display:block;width:34px;height:40px;margin:0 auto 14px;color:var(--gold-2);opacity:.9}
 }
 @media (max-width:560px){.brand-emb{width:30px;height:36px;margin-bottom:12px}}
+
+/* ===================== v8: меню 4 | эмблема | 4, полный ряд от 1100 px ===================== */
+@media (min-width:1100px) and (max-width:1300px){
+  nav.main{gap:22px}
+  nav.main .l,nav.main .r{gap:18px;font-size:14px;letter-spacing:.09em}
+  .dd>a::after{margin-left:6px}
+  .hm{display:none}
+}
+/* крайние выпадающие списки не выходят за край окна */
+nav.main .r>.dd:last-child>ul{left:auto;right:-12px;transform:translate(0,8px)}
+nav.main .r>.dd:last-child:hover>ul,nav.main .r>.dd:last-child:focus-within>ul{transform:translate(0,0)}
+nav.main .l>.dd:first-child>ul{left:-12px;transform:translate(0,8px)}
+nav.main .l>.dd:first-child:hover>ul,nav.main .l>.dd:first-child:focus-within>ul{transform:translate(0,0)}
+/* записки: короткая строка ближе к концу страницы */
+.notes.notes-c{padding:64px 0;background:var(--stone-2)}
+.nrow{display:grid;grid-template-columns:auto 1fr auto;gap:44px;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:26px 0}
+.nrow h2{font:400 28px/1.1 var(--cap);text-transform:uppercase;letter-spacing:.12em}
+.nrow p{color:var(--ink-2);font-size:16px;max-width:52em}
+.nrow .link{white-space:nowrap}
+@media (max-width:860px){.nrow{grid-template-columns:1fr;gap:12px}.nrow .link{justify-self:start;margin-top:6px}}
+@media (max-width:560px){.notes.notes-c{padding:48px 0}}
+html.big .nrow p{font-size:19px}
+
+/* ===================== v10: светлые и тёмные группы разделов (вариант C1) ===================== */
+/* Концепции светлых и тёмных групп разделов. Стиль v7: те же цвета, без фактур. */
+:root{--rule-lt:linear-gradient(var(--line),var(--line));--rule-dk:linear-gradient(rgba(217,189,130,.22),rgba(217,189,130,.22));--rw:min(1280px,calc(100% - 64px)) 1px}
+@media (max-width:560px){:root{--rw:calc(100% - 36px) 1px}}
+/* тонкая линия между разделами одной группы */
+.rule-lt{background-image:var(--rule-lt)!important;background-size:var(--rw)!important;background-position:top center!important;background-repeat:no-repeat!important}
+.rule-dk{background-image:var(--rule-dk)!important;background-size:var(--rw)!important;background-position:top center!important;background-repeat:no-repeat!important}
+
+
+/* ===== тёмная группа: проповеди ===== */
+.serm,.serm.alt{background-color:var(--deep);color:#EFE3CC}
+.serm .title h2{color:#F6EBD3}
+.serm .title p{color:#CDBFA8}
+.serm .feat time{color:var(--gold-2)}
+.serm .feat h3{color:#F6EBD3}
+.serm .auth{border-top-color:rgba(217,189,130,.5)}
+.serm .auth li{border-top-color:rgba(217,189,130,.16)}
+.serm .auth li a:hover{color:#fff}
+.serm .auth li span{color:var(--mute-dk)}
+.serm .link{color:var(--gold-3)}
+.serm .note{color:var(--mute-dk)}
+.serm .todo{background:rgba(217,189,130,.2)}
+.serm .vid{outline:1px solid rgba(217,189,130,.28)}
+.serm.alt{padding-top:96px}
+
+/* ===== история и духовенство — светлые ===== */
+.hist{background-color:var(--stone-2);color:var(--ink)}
+.hist .title h2{color:var(--ink)}.hist .title p{color:var(--ink-2)}
+.era>h3{color:var(--gold-ink)}.era>h3::after{background:var(--line)}
+.ev{border-bottom-color:var(--line)}
+.ev b{color:var(--wine)}.ev b small{color:var(--ink-2)}
+.ev p{color:var(--ink-2)}
+.ev.k b{color:var(--wine)}.ev.k p{color:var(--ink)}
+.hist .link{color:var(--ink)}
+.hp .fr{border-color:rgba(122,92,36,.4)}
+.hp figcaption{color:var(--ink-2);border-left-color:var(--gold)}
+.rector{background-color:var(--stone-2)}
+
+/* ===== росписи и галерея — тёмные ===== */
+.albums{background-color:var(--deep);color:#EFE3CC}
+.albums .title h2{color:#F6EBD3}.albums .title p{color:#CDBFA8}
+.alb b{color:#F3E7D0}.alb span{color:var(--mute-dk)}
+.alb .ph{border:1px solid rgba(217,189,130,.22);border-radius:var(--arch)}
+.fresco{padding-bottom:100px}
+
+/* ===== светлые группы ===== */
+.sched,.rites,.news{background-color:var(--stone)}
+.notes.notes-c,.donate,.visit{background-color:var(--stone)}
+.notes.notes-c{padding:56px 0}
+
+/* издательство остаётся на тёплом светлом фоне (витрина — в css/pubs.css) */
+.pubs{background-color:var(--stone-2)}
+
+/* C: без плиток; издательство светлое (как B); контакты тёмные */
+#serm{border-top:1px solid rgba(217,189,130,.28)}
+/* контакты на тёмном */
+.visit{background-color:var(--deep-2);color:#EFE3CC}
+.visit .title h2{color:#F6EBD3}
+.dl{border-top-color:rgba(217,189,130,.55)}
+.dl dt,.dl dd{border-bottom-color:rgba(217,189,130,.16)}
+.dl dt{color:var(--gold-2)}
+.dl dd{color:#F3E7D0}
+.dl dd a{border-bottom-color:rgba(217,189,130,.55)}
+.dl dd a:hover{color:#fff}
+.dl dd small{color:var(--mute-dk)}
+.visit .todo{background:rgba(217,189,130,.2)}
+.visit .btn{border-color:rgba(217,189,130,.6);color:var(--gold-3)}
+.visit .btn:hover{background:rgba(217,189,130,.1)}
+.map{background:#2F2026;border:1px solid rgba(217,189,130,.35);outline:1px solid rgba(217,189,130,.18);outline-offset:8px}
+.map .fallback{color:var(--mute-dk)}
+/* подвал отделён от тёмных контактов: другой оттенок и золотая линия */
+footer{background:var(--deep);border-top:1px solid rgba(217,189,130,.3)}
+
