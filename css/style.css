@@ -87,10 +87,10 @@ body.lock{overflow:hidden}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform-origin:50% 30%}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(30,18,22,.55),rgba(30,18,22,0) 22%,rgba(30,18,22,0) 55%,rgba(30,18,22,.9))}
 .today{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#F3E7D0}
-.today .wrap{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;border-top:1px solid rgba(239,224,188,.3)}
-.today .c{padding:22px 28px;border-right:1px solid rgba(239,224,188,.2)}
-.today .c:first-child{padding-left:0}
-.today .c:last-child{border-right:0}
+.today .wrap{display:grid;grid-template-columns:auto 1fr;gap:0;align-items:stretch;border-top:1px solid rgba(239,224,188,.3)}
+.today .date{padding-left:0;border-right:1px solid rgba(239,224,188,.2)}
+.today .info{display:grid;grid-template-columns:1fr 1fr;gap:0;min-width:0}
+.today .c{padding:22px 28px;min-width:0}
 .today small{display:block;font:400 14px var(--cap);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-bottom:6px}
 .today .d{font:400 54px/1 var(--cap)}
 .today .t{font:400 22px/1.25 var(--cap)}
@@ -238,13 +238,18 @@ body.lock{overflow:hidden}
 
 /* ===== donations (новый блок) ===== */
 .donate{padding:110px 0}
-.dg{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;margin-top:60px;align-items:start}
-.dg .txt p{color:var(--ink-2)}
-.dg .txt p+p{margin-top:14px}
-.dg .ways{border-top:1px solid var(--ink)}
-.dg .ways div{padding:20px 0;border-bottom:1px solid var(--line)}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:60px;align-items:stretch}
+.dg .ways,.dg .visual{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.dg .ways div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0;border-bottom:1px solid var(--line)}
 .dg .ways b{display:block;font:400 22px/1.3 var(--cap);font-weight:400;margin-bottom:4px}
-.dg .ways span{font-size:16px;color:var(--ink-2)}
+.dg .ways span{font-size:var(--fs);line-height:1.65;color:var(--ink-2)}
+.dg .visual{padding:20px 0;border-bottom:1px solid var(--line);gap:16px}
+.dg .shot{margin:0}
+.dg .frame{aspect-ratio:4/3;background:#EDE6D6;border:1px solid var(--line);overflow:hidden}
+.dg .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.dg .shot figcaption{margin-top:8px;font-size:15px;color:var(--ink-2)}
+.dg .visual p{color:var(--ink-2)}
+.dg .visual .btns{margin-top:4px}
 
 /* ===== contacts ===== */
 .visit{padding:110px 0;background:var(--stone-2)}
@@ -261,6 +266,8 @@ body.lock{overflow:hidden}
 .btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
 .btn{display:inline-block;padding:16px 30px;font:400 15px var(--cap);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--ink)}
 .btn.w{background:var(--wine);border-color:var(--wine);color:#F6EBD3}
+.visit .btns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.visit .btns .btn{width:100%;text-align:center}
 
 /* ===== footer ===== */
 footer{background:var(--deep);color:var(--mute-dk);padding:80px 0 40px;font-size:15px}
@@ -287,7 +294,6 @@ footer .band{width:312px;max-width:100%;margin:26px auto 0}
   .hg{grid-template-columns:1fr;gap:56px}.hp{position:static;max-width:460px;margin:0 auto}
   .ev{grid-template-columns:110px 1fr;gap:20px}.ev b{font-size:32px}
   .sg{grid-template-columns:1fr}.ag{grid-template-columns:1fr 1fr}.pub{grid-template-columns:1fr}
-  .today .wrap{grid-template-columns:auto 1fr}.today .c:nth-child(n+3){display:none}
   .tiles .g{grid-template-columns:1fr 1fr}
   .day{grid-template-columns:1fr;gap:10px;padding:24px 0}
   .day .n{display:flex;align-items:baseline;gap:14px;font-size:38px}
@@ -307,13 +313,21 @@ footer .band{width:312px;max-width:100%;margin:26px auto 0}
   .head .top>span{display:none}
   .head .top .r{width:100%;justify-content:space-between;gap:12px}
 }
+@media (max-width:1199px){
+  .today .info{grid-template-columns:1fr}
+  .today .tnam{padding-bottom:8px}
+  .today .svcs{padding-top:0}
+  .today .svcs small{display:none}
+  .today .svcs .t{font:400 15px/1.45 var(--sans);color:#DCCFB9}
+  .today .svcs .t span{font-size:inherit;color:inherit}
+}
 @media (max-width:560px){
   :root{--w:calc(100% - 36px)}
   .brand h1{letter-spacing:.06em}.brand .sub{letter-spacing:.18em;font-size:14px}
   .brand .band{width:260px}
   .hero{height:72vh;min-height:480px}
   .hero .cap{right:12px;top:10px}
-  .today .c{padding:16px 16px}.today .d{font-size:40px}.today .t{font-size:18px}
+  .today .c{padding:16px 16px}.today .date{padding-left:0}.today .tnam{padding-bottom:6px}.today .svcs{padding-top:0}.today .d{font-size:40px}.today .t{font-size:18px}
   .tiles{padding:48px 0 60px}
   .tiles .g{gap:12px}.tile h3{font-size:17px;bottom:20px;letter-spacing:.08em;padding:0 10px}.tile h3 small{font-size:13px;letter-spacing:.04em;margin-top:6px}
   .tmp::before{font-size:13px;padding:5px 7px;letter-spacing:0}
@@ -332,6 +346,7 @@ footer .band{width:312px;max-width:100%;margin:26px auto 0}
   .feat h3{font-size:26px}.post.lead h3{font-size:26px}
   .ev{grid-template-columns:84px 1fr;gap:14px}.ev b{font-size:28px}
   .btn{width:100%;text-align:center}
+  .visit .btns{grid-template-columns:1fr}
   .give{padding:9px 12px;font-size:13px;letter-spacing:.12em}
   footer .cols{grid-template-columns:1fr}
 }
@@ -343,7 +358,7 @@ footer .band{width:312px;max-width:100%;margin:26px auto 0}
 
 /* ===== A+: крупный шрифт (переключатель в шапке, запоминается) ===== */
 html.big{--fs:20px}
-html.big .title p,html.big .rector p,html.big .dg .txt p{font-size:20px}
+html.big .title p,html.big .rector p,html.big .dg .visual p{font-size:20px}
 html.big .rite p,html.big .post p,html.big .pub p,html.big .auth li,html.big .day li,html.big .dg .ways span{font-size:19px}
 html.big .day li time{font-size:22px}
 html.big .day .feast{font-size:25px}
@@ -521,6 +536,7 @@ html.big .nrow p{font-size:19px}
 .pubs{background-color:var(--stone-2)}
 
 /* C: без плиток; издательство светлое (как B); контакты тёмные */
+/* граница росписи и проповедей, как в v11 */
 #serm{border-top:1px solid rgba(217,189,130,.28)}
 /* контакты на тёмном */
 .visit{background-color:var(--deep-2);color:#EFE3CC}
