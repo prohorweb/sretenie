@@ -18,6 +18,11 @@
   a11y.forEach(function (b) { b.addEventListener('click', function () { setBig(!root.classList.contains('big')); }); });
 
   /* Полноэкранное меню */
+  document.addEventListener('click', function (e) {
+    var soon = e.target.closest && e.target.closest('a[data-soon]');
+    if (soon) e.preventDefault();
+  });
+
   var menu = document.getElementById('menu');
   var burger = document.querySelector('.burger');
   if (!menu || !burger) return;
@@ -37,5 +42,4 @@
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { close(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) close(true); });
   window.matchMedia('(min-width: 1100px)').addEventListener('change', function (m) { if (m.matches) close(false); });
-  document.querySelectorAll('a[data-soon]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
 })();

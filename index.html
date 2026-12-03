@@ -337,12 +337,20 @@
 <section class="albums rule-dk" id="albums">
   <div class="wrap">
     <div class="title rv"><h2>Галерея</h2><div class="band"></div><p>Фотографии богослужений, праздников и жизни храма.</p></div>
-    <div class="ag">
-      <a class="alb rv" href="#" data-soon title="Страница появится позже"><div class="im tmp"><img src="img/sretenie-icon.webp" alt="Икона Сретения Господня" loading="lazy"></div><b>Сретение Господне</b><span>престольный праздник</span></a>
-      <a class="alb rv" href="#" data-soon title="Страница появится позже"><div class="im"><div class="ph"><svg aria-hidden="true" style="color:#B8914A"><use href="#emb"/></svg>фото будет добавлено</div></div><b>Пасха</b><span>альбом будет добавлен</span></a>
-      <a class="alb rv" href="#" data-soon title="Страница появится позже"><div class="im"><div class="ph"><svg aria-hidden="true" style="color:#B8914A"><use href="#emb"/></svg>фото будет добавлено</div></div><b>Звонница</b><span>колокола и звоны</span></a>
-      <a class="alb rv" href="#" data-soon title="Страница появится позже"><div class="im"><div class="ph"><svg aria-hidden="true" style="color:#B8914A"><use href="#emb"/></svg>фото будет добавлено</div></div><b>Великое освящение храма</b><span>13 ноября 2016</span></a>
+    <div class="gals rv" tabindex="0" aria-roledescription="карусель" aria-label="Альбомы">
+      <div class="gals-stage">
+        <button class="arr prev" type="button" aria-label="Предыдущие альбомы" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="gals-viewport">
+          <ul class="gals-track"></ul>
+        </div>
+        <button class="arr next" type="button" aria-label="Следующие альбомы">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
     </div>
+    <p class="more"><a class="link" href="gallery.html">Все альбомы</a></p>
   </div>
 </section>
 
@@ -414,6 +422,7 @@
   </div>
 </footer>
 <script src="js/main.js" defer></script>
+<script src="js/gallery.js" defer></script>
 <script src="js/pubs.js" defer></script>
 </body>
 </html>
