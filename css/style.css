@@ -459,6 +459,7 @@ html.big .menu .sub a{font-size:20px}
 /* проповеди двух авторов */
 .serm.alt{background:var(--stone-2)}
 .sg2{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;margin-top:56px;align-items:start}
+.sg2.rev{grid-template-columns:1fr 1.4fr}
 .sg2.rev .feat{order:2}
 .sg2 .auth .link{display:inline-block}
 .vid .ph{position:absolute;inset:0}
@@ -467,7 +468,7 @@ html.big .menu .sub a{font-size:20px}
 /* издательство: вёрстка витрины — в css/pubs.css */
 @media (max-width:1050px){
   .ng{grid-template-columns:1fr 1fr}
-  .sg2{grid-template-columns:1fr;gap:36px}.sg2.rev .feat{order:0}
+  .sg2,.sg2.rev{grid-template-columns:1fr;gap:36px}.sg2.rev .feat{order:0}
 }
 @media (max-width:560px){
   .notes{padding:72px 0}
